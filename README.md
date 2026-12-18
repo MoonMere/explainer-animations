@@ -32,7 +32,7 @@ config:
 flowchart TB
   subgraph S1["Script"]
     direction LR
-    A["Topic<br>main conversation"] --> B["Research<br>Sonnet"] --> C["Script<br>Fable writes, Gemini polishes"]
+    A["Topic<br>main conversation"] --> B["Research<br>Sonnet"] --> C["Script<br>Fable writes"]
     C1(["Script review<br>Opus"]) -.-> C
   end
   subgraph S2["Animation and final cut"]
@@ -43,7 +43,7 @@ flowchart TB
   S1 --> S2
 ```
 
-- **Models are assigned by difficulty:** In the project rules read before each session starts, I set both the model split and how each step is checked, with Fable writing scripts, Gemini polishing them, Opus coding scenes, reviewing scripts and making covers, and Sonnet handling research, visual checks and blind reviews. To keep the main conversation focused on discussion, direction and judgement, independent tasks such as research, scene coding and reviews go to agents that return only summaries and feedback.
+- **Models are assigned by difficulty:** In the project rules read before each session starts, I set both the model split and how each step is checked, with Fable writing scripts, Opus coding scenes, reviewing scripts and making covers, and Sonnet handling research, visual checks and blind reviews. To keep the main conversation focused on discussion, direction and judgement, independent tasks such as research, scene coding and reviews go to agents that return only summaries and feedback.
 - **Separate agents handle production and review:** After a script is drafted, an Opus agent that took no part in writing checks whether it sounds natural spoken aloud, keeps scrolling viewers listening and stays factually accurate without overstating anything, while separate Sonnet agents that took no part in making the video inspect only the first animated segment (checking for issues and whether the opening grabs attention) and later run a blind review on the finished video. All feedback returns to the main conversation, where each point is judged individually and only valid points are applied.
 - **The blind review agent starts outside the project folder:** Agents launched inside the project folder load the project rules automatically, so starting the Sonnet reviewer outside ensures it sees no rules or production history and receives only the finished video. Its instructions come in two parts, where the first hands over the video alone (with no direction, focus areas or criteria) for an overall assessment, and only after writing that does it open the second part to check details and flag errors against the criteria.
 
@@ -148,7 +148,7 @@ config:
 flowchart TB
   subgraph S1["稿子"]
     direction LR
-    A["选题<br>主对话"] --> B["检索资料<br>Sonnet"] --> C["撰稿<br>Fable 写，Gemini 润色"]
+    A["选题<br>主对话"] --> B["检索资料<br>Sonnet"] --> C["撰稿<br>Fable 写"]
     C1(["查稿<br>Opus"]) -.-> C
   end
   subgraph S2["画面和成片"]
@@ -159,7 +159,7 @@ flowchart TB
   S1 --> S2
 ```
 
-- **按难度给模型分工**：我在项目规矩里定好了模型分工和每一步怎么查，每场做片的对话开工前先读：Fable 写稿，Gemini 润色，Opus 写代码画画面、查稿和做封面，Sonnet 查资料、看画面和盲审。主对话负责讨论、定方向和做判断，查资料、写画面代码、审片这类独立任务交给 Agent，Agent 只把摘要和意见交回主对话，避免过程输出分散注意力。
+- **按难度给模型分工**：我在项目规矩里定好了模型分工和每一步怎么查，每场做片的对话开工前先读：Fable 写稿，Opus 写代码画画面、查稿和做封面，Sonnet 查资料、看画面和盲审。主对话负责讨论、定方向和做判断，查资料、写画面代码、审片这类独立任务交给 Agent，Agent 只把摘要和意见交回主对话，避免过程输出分散注意力。
 - **每一步制作和检查交给不同的 Agent**：稿子写完后，另派未参与写稿的 Opus Agent 检查念出来像不像人在说话、刷到的人会不会听下去、有没有跟事实不符或说过头的地方，画面第一段画完派未参与制作的 Sonnet Agent 只看这一段挑问题并看开头够不够抓人，整片完成后再派未参与制作的 Sonnet Agent 盲审。这些 Agent 的意见都交回主对话逐条判断，判对的才改。
 - **盲审 Agent 在项目文件夹外面启动**：在项目文件夹内启动的 Agent 会自动加载规矩文件，移到外面启动后它看不到项目规矩和制作过程，只拿得到成片。给它的任务说明分两份，第一份只交成片，不写方向、关注点和标准，让它先写整体评价，写完再打开第二份照标准量细节、挑错。
 
